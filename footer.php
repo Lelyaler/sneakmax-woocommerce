@@ -249,8 +249,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (btn) {
       var pid = btn.dataset.id;
       var card = btn.closest('.product');
-      var title = card ? card.querySelector('.product__title a').textContent.trim() : '';
-      var price = card ? card.querySelector('.product__price').textContent.trim() : '';
+      var titleEl = card ? (card.querySelector('.product__title a') || card.querySelector('.product__title')) : null;
+      var title = titleEl ? titleEl.textContent.trim() : '';
+      var priceEl = card ? card.querySelector('.product__price') : null;
+      var price = priceEl ? priceEl.textContent.trim() : '';
       var img = card ? card.querySelector('.product__image img') : null;
 
       var addBtn = document.getElementById('modalAddToCartBtn');

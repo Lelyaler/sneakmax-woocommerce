@@ -300,6 +300,9 @@ var normalPrice = function normalPrice(str) {
 var prodSlider = new Swiper(".modal-slider__container", {
   slidesPerView: 1,
   spaceBetween: 20,
+  observer: true,
+  observeParents: true,
+  observeSlideChildren: true,
 });
 
 var getProductsData = function () {
@@ -514,12 +517,12 @@ if (catalogList) {
 
     getProductsData()
       .then(function (data) {
-        prodModalSlider.innerHTML = "";
-        prodModalPreview.innerHTML = "";
-        prodModalInfo.innerHTML = "";
-        prodModalDescr.textContent = "";
-        prodModalChars.innerHTML = "";
-        prodModalVideo.innerHTML = "";
+        if (prodModalSlider) prodModalSlider.innerHTML = "";
+        if (prodModalPreview) prodModalPreview.innerHTML = "";
+        if (prodModalInfo) prodModalInfo.innerHTML = "";
+        if (prodModalDescr) prodModalDescr.textContent = "";
+        if (prodModalChars) prodModalChars.innerHTML = "";
+        if (prodModalVideo) prodModalVideo.innerHTML = "";
 
         var dataItem = data.find(function (item) {
           return item.id == id || item.wc_id == id;
@@ -610,15 +613,17 @@ if (catalogList) {
           }
           prodModalChars.innerHTML = charsItems;
 
-          if (dataItem.video) {
-            prodModalVideo.style.display = "block";
-            prodModalVideo.innerHTML =
-              '\n            <iframe src="'.concat(
-                dataItem.video,
-                '"\n            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"\n            allowfullscreen></iframe>\n          '
-              );
-          } else {
-            prodModalVideo.style.display = "none";
+          if (prodModalVideo) {
+            if (dataItem.video) {
+              prodModalVideo.style.display = "block";
+              prodModalVideo.innerHTML =
+                '\n            <iframe src="'.concat(
+                  dataItem.video,
+                  '"\n            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"\n            allowfullscreen></iframe>\n          '
+                );
+            } else {
+              prodModalVideo.style.display = "none";
+            }
           }
 
           // Выбор размера в модальном окне
@@ -665,10 +670,15 @@ if (catalogList) {
         }
       })
       .then(function () {
-        if (prodSlider && typeof prodSlider.update === "function") {
-          prodSlider.update();
-          prodSlider.slideTo(0);
-        }
+        var refreshSlider = function () {
+          if (prodSlider && typeof prodSlider.update === "function") {
+            prodSlider.update();
+            prodSlider.slideTo(0, 0);
+          }
+        };
+        refreshSlider();
+        requestAnimationFrame(refreshSlider);
+        setTimeout(refreshSlider, 180);
 
         prodModalPreview
           .querySelectorAll(".modal-preview__item")

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SNEAKMAX_VERSION', '1.0.3' );
+define( 'SNEAKMAX_VERSION', '1.0.5' );
 
 /**
  * Theme setup

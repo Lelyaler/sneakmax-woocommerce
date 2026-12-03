@@ -1,4 +1,4 @@
-# Sneakmax — WooCommerce Theme
+# Sneakmax - WooCommerce Theme
 
 ![CI](https://github.com/Lelyaler/sneakmax-woocommerce/actions/workflows/ci.yml/badge.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.2%20%7C%208.3-777BB4)

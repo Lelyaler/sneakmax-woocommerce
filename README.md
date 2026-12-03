@@ -1,6 +1,11 @@
 # Sneakmax — WooCommerce Theme
 
-- **Демонстрация интерфейса (Live Demo):** [lelyaler.github.io/Sneakmax/](https://lelyaler.github.io/Sneakmax/)
+![CI](https://github.com/Lelyaler/sneakmax-woocommerce/actions/workflows/ci.yml/badge.svg)
+![PHP](https://img.shields.io/badge/PHP-8.2%20%7C%208.3-777BB4)
+![WooCommerce](https://img.shields.io/badge/WooCommerce-HPOS%20Ready-96588A)
+
+- **WordPress Playground (Live Demo):** [Запустить в браузере](https://playground.wordpress.net/?blueprint-url=https://lelyaler.github.io/Portfolio/blueprints/sneakmax-woocommerce.json)
+- **Демонстрация интерфейса (Static):** [lelyaler.github.io/Sneakmax/](https://lelyaler.github.io/Sneakmax/)
 - **Репозиторий фронтенда:** [github.com/Lelyaler/Sneakmax](https://github.com/Lelyaler/Sneakmax)
 
 Кастомная тема интернет-магазина брендовых кроссовок для WordPress и WooCommerce. Превращает статическую верстку Sneakmax в динамический интернет-магазин с поддержкой каталога товаров, фильтрации по цене и параметрам, модального окна быстрого просмотра и интеграцией с корзиной.
